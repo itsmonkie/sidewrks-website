@@ -11,6 +11,18 @@ export type Attribution = Partial<Record<(typeof UTM_FIELDS)[number], string>>
 /** Buttondown rejects the whole signup if a UTM value is longer than this. */
 const MAX_UTM_LENGTH = 300
 
+/** Buttondown's error codes that are about the reader's address. */
+const ADDRESS_ERRORS = [
+  'email_already_exists',
+  'email_blocked',
+  'email_empty',
+  'email_invalid',
+  'subscriber_already_exists',
+  'subscriber_already_premium',
+  'subscriber_blocked',
+  'subscriber_suppressed',
+]
+
 /** Keeps the UTM fields that hold usable text and drops everything else. */
 export function pickAttribution(input: unknown): Attribution {
   const attribution: Attribution = {}
@@ -39,10 +51,13 @@ export interface SignupResult {
  *
  * The source goes in Buttondown's own utm_* fields and not in tags, because
  * creating a tag on a plan without them returns 403 and loses the signup.
+ *
+ * `ipAddress` is the reader's own. Without it Buttondown's firewall sees every
+ * signup coming from the same few servers and may block real readers.
  */
 export async function subscribe(
   payload: unknown,
-  apiKey: string | undefined,
+  { apiKey, ipAddress }: { apiKey: string | undefined; ipAddress?: string },
   fetchImpl: typeof fetch = fetch
 ): Promise<SignupResult> {
   const rawEmail = (payload as { email?: unknown } | null)?.email
@@ -59,7 +74,11 @@ export async function subscribe(
     response = await fetchImpl('https://api.buttondown.com/v1/subscribers', {
       method: 'POST',
       headers: { Authorization: `Token ${apiKey}`, 'Content-Type': 'application/json' },
-      body: JSON.stringify({ email_address: email, ...pickAttribution(payload) }),
+      body: JSON.stringify({
+        email_address: email,
+        ip_address: ipAddress,
+        ...pickAttribution(payload),
+      }),
       signal: AbortSignal.timeout(10_000),
     })
   } catch (error) {
@@ -75,9 +94,9 @@ export async function subscribe(
     `Newsletter signup failed: Buttondown ${response.status} ${failure?.code ?? 'no code'}`
   )
 
-  // 400, 409 and 422 are about this address. Anything else (bad key, plan limit,
-  // rate limit, outage) is our fault, and must not be reported as a bad address.
-  return [400, 409, 422].includes(response.status)
+  // Go by the code, because Buttondown also answers 400 when the newsletter itself
+  // is full or under review. Only its 409 (already exists) comes without a code.
+  return response.status === 409 || ADDRESS_ERRORS.includes(failure?.code)
     ? { status: 400, body: { error: 'rejected' } }
     : { status: 502, body: { error: 'unavailable' } }
 }

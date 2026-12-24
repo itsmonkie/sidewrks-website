@@ -27,14 +27,16 @@ export default function PrivacyPolicy() {
             collected.
           </li>
           <li>
-            <strong>Page counts:</strong> Vercel Web Analytics counts page views and the site a
-            visitor came from. It doesn't use cookies, and the hash it uses to tell visits apart is
-            discarded after 24 hours.
+            <strong>Page counts:</strong> Vercel Web Analytics counts page views, along with the
+            site you came from, your approximate location, and your browser, operating system and
+            device type. It doesn't use cookies, so it runs whichever choice you make on the cookie
+            banner. The hash it uses to tell visits apart is discarded after 24 hours.
           </li>
           <li>
             <strong>Newsletter:</strong> If you subscribe, Buttondown stores your email address and,
             if the link you followed was labelled, where it was (for example, an article on Medium).
-            You can unsubscribe anytime.
+            It also gets your IP address, which it uses to block fake sign-ups and to work out your
+            location. You can unsubscribe anytime.
           </li>
           <li>
             <strong>Hosting:</strong> Vercel collects standard server logs for security purposes.

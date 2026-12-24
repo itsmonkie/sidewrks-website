@@ -1,19 +1,12 @@
 'use client'
 
-import { FormEvent, useState } from 'react'
+import { FormEvent, useEffect, useState } from 'react'
 import siteMetadata from '@/data/siteMetadata'
-import { attributionFromSearch } from '@/lib/newsletter'
-
-/**
- * Read once, when the first page with a form loads. Someone who lands on a
- * tagged link and then clicks through to another page before signing up still
- * counts for that link, and nothing is stored on their device.
- */
-const landingAttribution =
-  typeof window === 'undefined' ? {} : attributionFromSearch(window.location.search)
+import { landingAttribution } from '@/components/LandingAttribution'
 
 const ERROR_MESSAGES = {
-  rejected: 'That address was not accepted. Check it for typos, or you may already be subscribed.',
+  rejected:
+    'That address was not accepted. Check it for typos. If you have signed up before, look for the confirmation email, including in spam.',
   unavailable: `Sign up is not working at the moment. Please try again later, or email ${siteMetadata.email}.`,
 }
 
@@ -22,6 +15,11 @@ type State = 'idle' | 'sending' | 'subscribed' | keyof typeof ERROR_MESSAGES
 /** `showHeading` is off on /newsletter, where the page itself says all this. */
 export default function NewsletterSignup({ showHeading = true }: { showHeading?: boolean }) {
   const [state, setState] = useState<State>('idle')
+
+  // Until React is attached, submitting would reload the page with the email in
+  // the URL and lose the signup. A disabled button also stops Enter submitting.
+  const [ready, setReady] = useState(false)
+  useEffect(() => setReady(true), [])
 
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault()
@@ -67,12 +65,13 @@ export default function NewsletterSignup({ showHeading = true }: { showHeading?:
             autoComplete="email"
             placeholder="Enter your email"
             required
+            readOnly={state === 'sending'}
             aria-describedby="newsletter-status"
             className="focus:ring-primary-600 w-full rounded-md px-4 focus:border-transparent focus:ring-2 focus:outline-none dark:bg-black"
           />
           <button
             type="submit"
-            disabled={state === 'sending'}
+            disabled={!ready || state === 'sending'}
             className="bg-primary-500 hover:bg-primary-700 dark:hover:bg-primary-400 focus:ring-primary-600 rounded-md px-4 py-2 font-medium whitespace-nowrap text-white focus:ring-2 focus:ring-offset-2 focus:outline-none disabled:opacity-60 dark:ring-offset-black"
           >
             {state === 'sending' ? 'Signing up' : 'Sign up'}
