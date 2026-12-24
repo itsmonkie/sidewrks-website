@@ -1,11 +1,8 @@
-import { NewsletterAPI } from 'pliny/newsletter'
-import siteMetadata from '@/data/siteMetadata'
+import { NextResponse } from 'next/server'
+import { subscribe } from '@/lib/newsletter'
 
-export const dynamic = 'force-static'
-
-const handler = NewsletterAPI({
-  // @ts-ignore
-  provider: siteMetadata.newsletter.provider,
-})
-
-export { handler as GET, handler as POST }
+export async function POST(request: Request) {
+  const payload = await request.json().catch(() => null)
+  const { status, body } = await subscribe(payload, process.env.BUTTONDOWN_API_KEY)
+  return NextResponse.json(body, { status })
+}

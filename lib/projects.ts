@@ -4,6 +4,7 @@ import buildOnRecord from '@/content/projects/build-on-record.json'
 import sidewrks from '@/content/projects/sidewrks.json'
 import madcapComics from '@/content/projects/madcap-comics.json'
 import statusTrace from '@/content/projects/status-trace.json'
+import drillRoom from '@/content/projects/drill-room.json'
 
 const projects: Project[] = [
   rcordr as Project,
@@ -11,6 +12,7 @@ const projects: Project[] = [
   sidewrks as Project,
   madcapComics as Project,
   statusTrace as Project,
+  drillRoom as Project,
 ]
 
 export function getAllProjects(): Project[] {

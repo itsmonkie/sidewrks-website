@@ -13,7 +13,7 @@ export default function PrivacyPolicy() {
           Privacy Policy
         </h1>
         <p className="text-lg leading-7 text-gray-600 dark:text-gray-400">
-          Last updated: 31 January 2026
+          Last updated: 24 December 2026
         </p>
       </div>
       <div className="prose dark:prose-invert max-w-none pt-8 pb-8">
@@ -22,12 +22,19 @@ export default function PrivacyPolicy() {
         <h2>What we collect</h2>
         <ul>
           <li>
-            <strong>Analytics:</strong> Google Analytics collects anonymous usage data (pages
-            visited, general location). No personal information is collected.
+            <strong>Analytics:</strong> If you accept analytics cookies, Google Analytics collects
+            anonymous usage data (pages visited, general location). No personal information is
+            collected.
           </li>
           <li>
-            <strong>Newsletter:</strong> If you subscribe, your email is stored by Buttondown. You
-            can unsubscribe anytime.
+            <strong>Page counts:</strong> Vercel Web Analytics counts page views and the site a
+            visitor came from. It doesn't use cookies, and the hash it uses to tell visits apart is
+            discarded after 24 hours.
+          </li>
+          <li>
+            <strong>Newsletter:</strong> If you subscribe, Buttondown stores your email address and,
+            if the link you followed was labelled, where it was (for example, an article on Medium).
+            You can unsubscribe anytime.
           </li>
           <li>
             <strong>Hosting:</strong> Vercel collects standard server logs for security purposes.
