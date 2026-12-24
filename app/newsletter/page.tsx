@@ -3,7 +3,7 @@ import { genPageMetadata } from 'app/seo'
 
 export const metadata = genPageMetadata({
   title: 'Newsletter',
-  description: 'Get each new piece by email on the day it is published.',
+  description: 'New pieces by email, plus occasional news of what I am building.',
 })
 
 export default function Newsletter() {
@@ -14,15 +14,14 @@ export default function Newsletter() {
           Newsletter
         </h1>
         <p className="text-lg leading-7 text-gray-600 dark:text-gray-400">
-          Get each new piece by email on the day it's published.
+          New pieces by email, plus occasional news of what I'm building.
         </p>
       </div>
       <div className="space-y-8 pt-8 pb-8">
         <div className="prose dark:prose-invert max-w-none">
           <p>
             I write about leading engineering teams, building software with AI, and the side
-            projects I work on around my day job. Sign up and each new piece comes to you the day it
-            goes out, along with occasional news of what I'm building.
+            projects I work on around my day job. Sign up and I'll email you new pieces.
           </p>
           <p>There's no fixed schedule, and you can unsubscribe from any email.</p>
         </div>

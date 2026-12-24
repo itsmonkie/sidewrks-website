@@ -46,10 +46,10 @@ export default function NewsletterSignup({ showHeading = true }: { showHeading?:
       {showHeading && (
         <>
           <h2 className="pb-1 text-lg font-semibold text-gray-800 dark:text-gray-100">
-            Get the next one by email
+            Sign up to the newsletter
           </h2>
           <p className="pb-3 text-gray-600 dark:text-gray-400">
-            Each new piece on the day it's published, plus occasional news of what I'm building.
+            New pieces by email, plus occasional news of what I'm building.
           </p>
         </>
       )}
