@@ -8,7 +8,9 @@ import { genPageMetadata } from 'app/seo'
 
 const POSTS_PER_PAGE = 5
 
-const totalPages = Math.ceil(allBlogs.length / POSTS_PER_PAGE)
+// allCoreContent leaves out drafts in production, so they don't add a page.
+const posts = allCoreContent(sortPosts(allBlogs))
+const totalPages = Math.ceil(posts.length / POSTS_PER_PAGE)
 
 // parseInt would read "2-anything" as page 2, so only plain numbers count.
 // (Vercel ignores dynamicParams = false on this route, so it can't do this job.)
@@ -36,7 +38,6 @@ export async function generateMetadata(props: {
 
 export default async function Page(props: { params: Promise<{ page: string }> }) {
   const params = await props.params
-  const posts = allCoreContent(sortPosts(allBlogs))
   const pageNumber = getPageNumber(params.page)
 
   if (!pageNumber) {
