@@ -1,0 +1,29 @@
+{
+  "slug": "drill-room",
+  "title": "Drill Room",
+  "tagline": "Run a credible cyber incident response exercise without hiring anyone.",
+  "honestFraming": {
+    "whatItIs": "A self-serve web product for running cyber incident response tabletop exercises. It prepares the invite, roles and agenda, runs a sixty-minute session on a shared screen or everyone's own device, and turns what was said into a dated record of decisions, findings and actions.",
+    "whatItIsNot": "Not a guarantee that an auditor will accept your exercise, and not the only way to run one. The NCSC's Exercise in a Box is free and well made. Drill Room does the assembly and the record for you."
+  },
+  "audience": {
+    "whoItsFor": [
+      "Small and mid-sized organisations that need to run an incident response exercise",
+      "The person who owns security because nobody else does",
+      "Anyone who has to lead a session and has never run one before"
+    ],
+    "whoItsNotFor": [
+      "Organisations that want a consultant in the room",
+      "Teams with the time and confidence to put an exercise together themselves"
+    ]
+  },
+  "status": "paused",
+  "currentState": "Built, but not on sale at the moment. You can register interest on the site.",
+  "lastUpdated": "2026-12-24",
+  "artefacts": [],
+  "experiments": [],
+  "links": {
+    "homepage": "https://getdrillroom.com"
+  },
+  "seoDescription": "Drill Room is a self-serve web product for running cyber incident response tabletop exercises, with a dated record of decisions, findings and actions at the end."
+}

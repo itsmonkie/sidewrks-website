@@ -7,7 +7,7 @@ export default function ProjectCurrentState({
   currentState,
   lastUpdated,
 }: ProjectCurrentStateProps) {
-  const formattedDate = new Date(lastUpdated).toLocaleDateString('en-US', {
+  const formattedDate = new Date(lastUpdated).toLocaleDateString('en-GB', {
     year: 'numeric',
     month: 'long',
     day: 'numeric',

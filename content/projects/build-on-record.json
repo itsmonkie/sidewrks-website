@@ -18,9 +18,9 @@
       "Those who prefer real-time social interaction"
     ]
   },
-  "status": "building",
-  "currentState": "Core functionality is in development. Working on the decision logging interface and basic public sharing features.",
-  "lastUpdated": "2025-01-22",
+  "status": "live",
+  "currentState": "Live at buildonrecord.com. Log decisions, changes and outcomes, attach links and commits, and choose what stays private and what gets published.",
+  "lastUpdated": "2026-12-24",
   "artefacts": [],
   "experiments": [
     {

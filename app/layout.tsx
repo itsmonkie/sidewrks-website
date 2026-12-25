@@ -4,7 +4,9 @@ import 'remark-github-blockquote-alert/alert.css'
 
 import { Space_Grotesk, Montserrat } from 'next/font/google'
 import { Analytics, AnalyticsConfig } from 'pliny/analytics'
+import { Analytics as VercelAnalytics } from '@vercel/analytics/next'
 import CookieConsent from '@/components/CookieConsent'
+import LandingAttribution from '@/components/LandingAttribution'
 import { ConsentProvider, GoogleAnalytics } from '@itsmonkie/web-shared'
 import {
   GA_MEASUREMENT_ID,
@@ -138,6 +140,9 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             <CookieConsent />
           </ConsentProvider>
         </ThemeProviders>
+        {/* Cookieless page counts, so it runs outside the consent gate above. */}
+        <VercelAnalytics />
+        <LandingAttribution />
       </body>
     </html>
   )
