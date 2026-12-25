@@ -19,16 +19,22 @@ export default function Footer() {
           <SocialIcon kind="threads" href={siteMetadata.threads} size={6} />
           <SocialIcon kind="medium" href={siteMetadata.medium} size={6} />
         </div>
-        <div className="mb-2 flex space-x-2 text-sm text-gray-600 dark:text-gray-400">
-          <div>{siteMetadata.author}</div>
-          <div>{` • `}</div>
-          <div>{`© ${new Date().getFullYear()}`}</div>
-          <div>{` • `}</div>
-          <Link href="/">{siteMetadata.title}</Link>
-          <div>{` • `}</div>
-          <Link href="/privacy">Privacy</Link>
-          <div>{` • `}</div>
-          <Link href="/terms">Terms</Link>
+        <div className="mb-2 flex flex-col items-center gap-x-2 text-sm text-gray-600 sm:flex-row dark:text-gray-400">
+          <div className="flex space-x-2">
+            <div>{siteMetadata.author}</div>
+            <div>{` • `}</div>
+            <div>{`© ${new Date().getFullYear()}`}</div>
+            <div>{` • `}</div>
+            <Link href="/">{siteMetadata.title}</Link>
+          </div>
+          <div className="hidden sm:block">{` • `}</div>
+          <div className="flex space-x-2">
+            <Link href="/newsletter">Newsletter</Link>
+            <div>{` • `}</div>
+            <Link href="/privacy">Privacy</Link>
+            <div>{` • `}</div>
+            <Link href="/terms">Terms</Link>
+          </div>
         </div>
       </div>
     </footer>

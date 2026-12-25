@@ -6,7 +6,7 @@ import { landingAttribution } from '@/components/LandingAttribution'
 
 const ERROR_MESSAGES = {
   rejected:
-    'That address was not accepted. Check it for typos. If you have signed up before, look for the confirmation email, including in spam.',
+    'You may already be signed up with that address. If not, check it for typos, and look for a confirmation email, including in spam.',
   unavailable: `Sign up is not working at the moment. Please try again later, or email ${siteMetadata.email}.`,
 }
 
@@ -84,7 +84,13 @@ export default function NewsletterSignup({ showHeading = true }: { showHeading?:
             Thanks. Check your inbox for an email asking you to confirm.
           </p>
         )}
-        {error && <p className="pt-2 text-sm text-red-600 dark:text-red-400">{error}</p>}
+        {error && (
+          <p
+            className={`pt-2 text-sm ${state === 'rejected' ? 'text-gray-800 dark:text-gray-100' : 'text-red-600 dark:text-red-400'}`}
+          >
+            {error}
+          </p>
+        )}
       </div>
     </section>
   )

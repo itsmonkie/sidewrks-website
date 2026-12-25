@@ -1,3 +1,4 @@
+import Link from '@/components/Link'
 import NewsletterSignup from '@/components/NewsletterSignup'
 import { genPageMetadata } from 'app/seo'
 
@@ -26,6 +27,16 @@ export default function Newsletter() {
           <p>There's no fixed schedule, and you can unsubscribe from any email.</p>
         </div>
         <NewsletterSignup showHeading={false} />
+        <p className="text-gray-600 dark:text-gray-400">
+          Past pieces are on{' '}
+          <Link
+            href="/blog"
+            className="text-primary-500 hover:text-primary-600 dark:hover:text-primary-400 font-medium underline"
+          >
+            the blog
+          </Link>
+          .
+        </p>
       </div>
     </div>
   )

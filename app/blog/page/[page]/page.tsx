@@ -1,8 +1,10 @@
 import ListLayout from '@/layouts/ListLayoutWithTags'
 import { allCoreContent, sortPosts } from 'pliny/utils/contentlayer'
 import { allBlogs } from 'contentlayer/generated'
+import { Metadata } from 'next'
 import { notFound } from 'next/navigation'
 import NewsletterSignup from '@/components/NewsletterSignup'
+import { genPageMetadata } from 'app/seo'
 
 const POSTS_PER_PAGE = 5
 
@@ -11,6 +13,13 @@ export const generateStaticParams = async () => {
   const paths = Array.from({ length: totalPages }, (_, i) => ({ page: (i + 1).toString() }))
 
   return paths
+}
+
+export async function generateMetadata(props: {
+  params: Promise<{ page: string }>
+}): Promise<Metadata> {
+  const { page } = await props.params
+  return genPageMetadata({ title: `Blog, page ${page}` })
 }
 
 export default async function Page(props: { params: Promise<{ page: string }> }) {
