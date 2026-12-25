@@ -3,7 +3,6 @@ import 'pliny/search/algolia.css'
 import 'remark-github-blockquote-alert/alert.css'
 
 import { Space_Grotesk, Montserrat } from 'next/font/google'
-import { Analytics, AnalyticsConfig } from 'pliny/analytics'
 import { Analytics as VercelAnalytics } from '@vercel/analytics/next'
 import CookieConsent from '@/components/CookieConsent'
 import LandingAttribution from '@/components/LandingAttribution'
@@ -129,7 +128,6 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
               productionHosts={PRODUCTION_HOSTS}
               envSignal={process.env.VERCEL_ENV}
             />
-            <Analytics analyticsConfig={siteMetadata.analytics as AnalyticsConfig} />
             <SectionContainer>
               <SearchProvider searchConfig={siteMetadata.search as SearchConfig}>
                 <Header />
