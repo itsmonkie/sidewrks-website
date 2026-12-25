@@ -49,7 +49,7 @@ export default function NewsletterSignup({ showHeading = true }: { showHeading?:
             Sign up to the newsletter
           </h2>
           <p className="pb-3 text-gray-600 dark:text-gray-400">
-            New pieces by email, plus occasional news of what I'm building.
+            New Sidewrks posts by email, plus occasional news of what I'm building.
           </p>
         </>
       )}
