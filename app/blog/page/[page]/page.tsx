@@ -8,11 +8,18 @@ import { genPageMetadata } from 'app/seo'
 
 const POSTS_PER_PAGE = 5
 
-// Only the pages listed below exist, so /blog/page/2-anything is a 404.
-export const dynamicParams = false
+// allCoreContent leaves out drafts in production, so they don't add a page.
+const posts = allCoreContent(sortPosts(allBlogs))
+const totalPages = Math.ceil(posts.length / POSTS_PER_PAGE)
+
+// parseInt would read "2-anything" as page 2, so only plain numbers count.
+// (Vercel ignores dynamicParams = false on this route, so it can't do this job.)
+const getPageNumber = (page: string) => {
+  const pageNumber = /^[1-9]\d*$/.test(page) ? Number(page) : 0
+  return pageNumber <= totalPages ? pageNumber : 0
+}
 
 export const generateStaticParams = async () => {
-  const totalPages = Math.ceil(allBlogs.length / POSTS_PER_PAGE)
   const paths = Array.from({ length: totalPages }, (_, i) => ({ page: (i + 1).toString() }))
 
   return paths
@@ -22,17 +29,18 @@ export async function generateMetadata(props: {
   params: Promise<{ page: string }>
 }): Promise<Metadata> {
   const { page } = await props.params
-  return genPageMetadata({ title: `Blog, page ${page}` })
+  const pageNumber = getPageNumber(page)
+  if (!pageNumber) {
+    notFound()
+  }
+  return genPageMetadata({ title: `Blog, page ${pageNumber}` })
 }
 
 export default async function Page(props: { params: Promise<{ page: string }> }) {
   const params = await props.params
-  const posts = allCoreContent(sortPosts(allBlogs))
-  const pageNumber = parseInt(params.page as string)
-  const totalPages = Math.ceil(posts.length / POSTS_PER_PAGE)
+  const pageNumber = getPageNumber(params.page)
 
-  // Return 404 for invalid page numbers or empty pages
-  if (pageNumber <= 0 || pageNumber > totalPages || isNaN(pageNumber)) {
+  if (!pageNumber) {
     return notFound()
   }
   const initialDisplayPosts = posts.slice(

@@ -26,14 +26,6 @@ const siteMetadata = {
   // I’d keep nav non-sticky for a calmer feel
   stickyNav: false,
 
-  // Optional: keep analytics config but don't enable until you actually set an ID
-  analytics: {
-    umamiAnalytics: {
-      umamiWebsiteId: process.env.NEXT_UMAMI_ID,
-      // src: 'https://analytics.your-domain.com/script.js',
-    },
-  },
-
   newsletter: {
     provider: 'buttondown',
   },
